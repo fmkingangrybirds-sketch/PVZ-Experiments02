@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU Lesser General Public License
  * along with PvZ-Portable. If not, see <https://www.gnu.org/licenses/>.
  */
-
+ 
 #ifndef PVZP_LAWN_ZOMBIE_H
 #define PVZP_LAWN_ZOMBIE_H
 
@@ -374,12 +374,14 @@ public:
 	void                            BossHeadSpitEffect();
 	void                            DrawBossFireBall(Graphics* g);
 	void                            UpdateZombiePeaHead();
+	void                            UpdateZombieSnowPeaHead();
 	void                            UpdateZombieJalapenoHead();
 	void                            ApplyBossSmokeParticles(bool theEnable);
 	void                            UpdateZombiquarium();
 	bool                            ZombiquariumFindClosestBrain();
 	void                            UpdateZombieGatlingHead();
 	void                            UpdateZombieSquashHead();
+	void                            UpdateZombieKernelPultHead();
 	bool                            IsTanglekelpTarget();
 	bool                            HasYuckyFaceImage();
 	bool                            IsTangleKelpTarget();

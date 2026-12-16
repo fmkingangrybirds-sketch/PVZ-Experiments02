@@ -17,7 +17,7 @@
  *
  * You should have received a copy of the GNU Lesser General Public License
  * along with PvZ-Portable. If not, see <https://www.gnu.org/licenses/>.
- */
+ */ 
 
 #include "Board.h"
 #include "Plant.h"
@@ -167,7 +167,9 @@ Plant* Projectile::FindCollisionTargetPlant()
 		if (aPlant->mRow != mRow)
 			continue;
 
-		if (mProjectileType == ProjectileType::PROJECTILE_ZOMBIE_PEA)
+		if (mProjectileType == ProjectileType::PROJECTILE_ZOMBIE_PEA ||
+    (mProjectileType == ProjectileType::PROJECTILE_SNOWPEA && mMotionType == ProjectileMotion::MOTION_BACKWARDS))
+
 		{
 			if (aPlant->mSeedType == SeedType::SEED_PUFFSHROOM ||
 				aPlant->mSeedType == SeedType::SEED_SUNSHROOM ||
@@ -181,7 +183,8 @@ Plant* Projectile::FindCollisionTargetPlant()
 		Rect aPlantRect = aPlant->GetPlantRect();
 		if (GetRectOverlap(aProjectileRect, aPlantRect) > 8)
 		{
-			if (mProjectileType == ProjectileType::PROJECTILE_ZOMBIE_PEA)
+			if (mProjectileType == ProjectileType::PROJECTILE_ZOMBIE_PEA ||
+             (mProjectileType == ProjectileType::PROJECTILE_SNOWPEA && mMotionType == ProjectileMotion::MOTION_BACKWARDS))
 			{
 				return mBoard->GetTopPlantAt(aPlant->mPlantCol, aPlant->mRow, PlantPriority::TOPPLANT_EATING_ORDER);
 			}
@@ -303,12 +306,8 @@ void Projectile::CheckForCollision()
 		return;
 	}
 
-	if (mMotionType == ProjectileMotion::MOTION_FLOAT_OVER)
-	{
-		return;
-	}
-
-	if (mProjectileType == ProjectileType::PROJECTILE_ZOMBIE_PEA)
+		if (mProjectileType == ProjectileType::PROJECTILE_ZOMBIE_PEA ||
+		(mProjectileType == ProjectileType::PROJECTILE_SNOWPEA && mMotionType == ProjectileMotion::MOTION_BACKWARDS))
 	{
 		Plant* aPlant = FindCollisionTargetPlant();
 		if (aPlant)
@@ -317,12 +316,21 @@ void Projectile::CheckForCollision()
 			aPlant->mPlantHealth -= aProjectileDef.mDamage;
 			aPlant->mEatenFlashCountdown = std::max(aPlant->mEatenFlashCountdown, 25);
 
-			mApp->PlayFoley(FoleyType::FOLEY_SPLAT);
-			mApp->AddPvzpParticle(mPosX - 3.0f, mPosY + 17.0f, mRenderOrder + 1, ParticleEffect::PARTICLE_PEA_SPLAT);
+			if (mProjectileType == ProjectileType::PROJECTILE_SNOWPEA)
+			{
+				aPlant->ApplyChill();
+				mApp->AddPvzpParticle(mPosX - 3.0f, mPosY + 17.0f, mRenderOrder + 1, ParticleEffect::PARTICLE_SNOWPEA_SPLAT);
+			}
+			else
+			{
+				mApp->PlayFoley(FoleyType::FOLEY_SPLAT);
+				mApp->AddPvzpParticle(mPosX - 3.0f, mPosY + 17.0f, mRenderOrder + 1, ParticleEffect::PARTICLE_PEA_SPLAT);
+			}
 			Die();
 		}
 		return;
 	}
+
 
 	Zombie* aZombie = FindCollisionTarget();
 	if (aZombie)
@@ -574,9 +582,12 @@ void Projectile::UpdateLobMotion()
 		}
 	}
 
-	Plant* aPlant = nullptr;
+	
+
+			Plant* aPlant = nullptr;
 	Zombie* aZombie = nullptr;
-	if (mProjectileType == ProjectileType::PROJECTILE_BASKETBALL || mProjectileType == ProjectileType::PROJECTILE_ZOMBIE_PEA)
+	if (mProjectileType == ProjectileType::PROJECTILE_ZOMBIE_PEA ||
+		((mProjectileType == ProjectileType::PROJECTILE_KERNEL || mProjectileType == ProjectileType::PROJECTILE_BUTTER) && mVelX < 0.0f))
 	{
 		aPlant = FindCollisionTargetPlant();
 	}
@@ -596,7 +607,7 @@ void Projectile::UpdateLobMotion()
 		return;
 	}
 
-	if (aPlant)
+		if (aPlant)
 	{
 		Plant* aUmbrellaPlant = mBoard->FindUmbrellaPlant(aPlant->mPlantCol, aPlant->mRow);
 		if (aUmbrellaPlant)
@@ -614,14 +625,29 @@ void Projectile::UpdateLobMotion()
 				aUmbrellaPlant->DoSpecial();
 			}
 		}
-		else
+		
+					else
 		{
 			aPlant->mPlantHealth -= GetProjectileDef().mDamage;
 			aPlant->mEatenFlashCountdown = std::max(aPlant->mEatenFlashCountdown, 25);
-			mApp->PlayFoley(FoleyType::FOLEY_SPLAT);
+
+			if (mProjectileType == ProjectileType::PROJECTILE_BUTTER)
+			{
+				mApp->PlayFoley(FoleyType::FOLEY_BUTTER);
+				aPlant->ApplyButter();
+			}
+			else if (mProjectileType == ProjectileType::PROJECTILE_KERNEL)
+			{
+				mApp->PlayFoley(FoleyType::FOLEY_KERNEL_SPLAT);
+			}
+			else
+			{
+				mApp->PlayFoley(FoleyType::FOLEY_SPLAT);
+			}
+
 			Die();
 		}
-	}
+
 	else if (mProjectileType == ProjectileType::PROJECTILE_COBBIG)
 	{
 		int aBeforeGargantuarCount = mBoard->GetLiveGargantuarCount();
@@ -638,6 +664,7 @@ void Projectile::UpdateLobMotion()
 		DoImpact(aZombie);
 	}
 }
+
 
 void Projectile::UpdateNormalMotion()
 {
@@ -821,6 +848,7 @@ void Projectile::PlayImpactSound(Zombie* theZombie)
 		mApp->PlayFoley(FoleyType::FOLEY_SPLAT);
 	}
 }
+
 
 void Projectile::DoImpact(Zombie* theZombie)
 {

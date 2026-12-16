@@ -210,6 +210,8 @@ public:
 	MagnetItem              mMagnetItems[MAX_MAGNET_ITEMS];
 	ZombieID                mTargetZombieID;
 	int32_t                 mWakeUpCounter;
+	int32_t                 mChilledCounter;
+	int32_t                 mButteredCounter;
 	PlantOnBungeeState      mOnBungeeState;
 	SeedType                mImitaterType;
 	int32_t                 mPottedPlantIndex;
@@ -304,6 +306,8 @@ public:
 	void                    UpdateGoldMagnetShroom();
 	bool         IsOnBoard();
 	void                    RemoveEffects();
+	void                    ApplyChill();
+    void                    ApplyButter();
 	void                    UpdateCoffeeBean();
 	void                    UpdateUmbrella();
 	void                    EndBlink();
