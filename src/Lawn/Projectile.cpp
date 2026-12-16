@@ -647,7 +647,7 @@ void Projectile::UpdateLobMotion()
 
 			Die();
 		}
-
+}
 	else if (mProjectileType == ProjectileType::PROJECTILE_COBBIG)
 	{
 		int aBeforeGargantuarCount = mBoard->GetLiveGargantuarCount();
