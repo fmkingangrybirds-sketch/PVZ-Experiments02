@@ -1374,7 +1374,7 @@ void Zombie::PickRandomSpeed()
 	}
 		else if (mZombieType == ZombieType::ZOMBIE_PUMPKIN_HEAD)
 	{
-		mVelX = RandRangeFloat(0.05f, 0.07f);
+		mVelX = RandRangeFloat(0.1f, 0.11f);
 	}
 
 		else if (mZombieType == ZombieType::ZOMBIE_MOWER)
