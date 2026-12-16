@@ -1207,7 +1207,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_DUCKY_TUBE] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_BACKUP_DANCER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		
@@ -1220,7 +1220,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true; 
+		mZombieAllowed[ZombieType::ZOMBIE_PAIL] = true; 
 		mZombieAllowed[ZombieType::ZOMBIE_KERNELPULT_HEAD] = true; 
 		mZombieAllowed[ZombieType::ZOMBIE_POGO] = true; 
 		
@@ -1232,7 +1232,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;      
-		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;      
+		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;      
 		mZombieAllowed[ZombieType::ZOMBIE_BUNGEE] = true;     
 		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true;  
 		mZombieAllowed[ZombieType::ZOMBIE_KERNELPULT_HEAD] = true; 
@@ -2598,30 +2598,48 @@ ZombieType Board::GetIntroducedZombieType()
 ZombieType Board::PickGraveRisingZombieType()
 {
 	PvzpWeightedArray aZombieWeightArray[ZombieType::NUM_ZOMBIE_TYPES];
-	int aCount = 2;
-	aZombieWeightArray[0].mItem = ZombieType::ZOMBIE_NORMAL;
-	aZombieWeightArray[0].mWeight = GetZombieDefinition(ZombieType::ZOMBIE_NORMAL).mPickWeight;
-	aZombieWeightArray[1].mItem = ZombieType::ZOMBIE_TRAFFIC_CONE;
-	aZombieWeightArray[1].mWeight = GetZombieDefinition(ZombieType::ZOMBIE_TRAFFIC_CONE).mPickWeight;
-	if (!StageHasGraveStones())
+	int aCount = 0;
+
+	for (int i = 0; i < ZombieType::NUM_ZOMBIE_TYPES; i++)
 	{
-		aZombieWeightArray[2].mItem = ZombieType::ZOMBIE_PAIL;
-		aZombieWeightArray[2].mWeight = GetZombieDefinition(ZombieType::ZOMBIE_PAIL).mPickWeight;
+		ZombieType aZombieType = static_cast<ZombieType>(i);
+
+		
+		if (aZombieType == ZombieType::ZOMBIE_GARGANTUAR ||
+			aZombieType == ZombieType::ZOMBIE_REDEYE_GARGANTUAR ||
+			aZombieType == ZombieType::ZOMBIE_BOSS ||
+			aZombieType == ZombieType::ZOMBIE_BUNGEE ||
+			aZombieType == ZombieType::ZOMBIE_BOBSLED ||
+			aZombieType == ZombieType::ZOMBIE_MOWER ||
+			aZombieType == ZombieType::ZOMBIE_CACHED_POLEVAULTER_WITH_POLE ||
+			aZombieType == ZombieType::ZOMBIE_INVALID)
+		{
+			continue;
+		}
+
+		// На уровнях с могилами (ночь, суша) исключаем чисто водных зомби
+		if (StageHasGraveStones() && IsZombieTypePoolOnly(aZombieType))
+		{
+			continue;
+		}
+
+		aZombieWeightArray[aCount].mItem = aZombieType;
+		aZombieWeightArray[aCount].mWeight = 100; // Равный шанс для всех разрешённых зомби
 		aCount++;
 	}
 
-	for (int i = 0; i < aCount; i++)
+	if (aCount == 0)
 	{
-		ZombieType aZombieType = static_cast<ZombieType>(aZombieWeightArray[i].mItem);
-		const ZombieDefinition& aZombieDef = GetZombieDefinition(aZombieType);
-		if ((mApp->IsFirstTimeAdventureMode() && mLevel < aZombieDef.mStartingLevel) || (!mZombieAllowed[aZombieType] && aZombieType != ZombieType::ZOMBIE_NORMAL))
-		{
-			aZombieWeightArray[i].mWeight = 0;
-		}
+		return ZombieType::ZOMBIE_NORMAL;
 	}
 
-	return (ZombieType)PvzpPickFromWeightedArray(aZombieWeightArray, aCount);
+	ZombieType aPickedType = static_cast<ZombieType>(PvzpPickFromWeightedArray(aZombieWeightArray, aCount));
+
+	Zombie::PreloadZombieResources(aPickedType);
+
+	return aPickedType;
 }
+
 
 ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePicker* theZombiePicker)
 {
