@@ -17,7 +17,7 @@
  *
  * You should have received a copy of the GNU Lesser General Public License
  * along with PvZ-Portable. If not, see <https://www.gnu.org/licenses/>.
- */
+ */ 
 
 #ifndef PVZP_CONSTENUMS_H
 #define PVZP_CONSTENUMS_H
@@ -565,7 +565,8 @@ enum HelmType : int32_t
 	HELMTYPE_HEADBAND = 6,
 	HELMTYPE_BOBSLED = 7,
 	HELMTYPE_WALLNUT = 8,
-	HELMTYPE_TALLNUT = 9
+	HELMTYPE_TALLNUT = 9,
+	HELMTYPE_PUMPKIN = 10
 };
 enum LawnMowerState : int32_t
 {
@@ -1374,9 +1375,14 @@ enum ZombieType : int32_t
 	ZOMBIE_SQUASH_HEAD,
 	ZOMBIE_TALLNUT_HEAD,
 	ZOMBIE_REDEYE_GARGANTUAR,
+	ZOMBIE_MOWER,
+	ZOMBIE_SNOWPEA_HEAD,
+	ZOMBIE_KERNELPULT_HEAD,
+	ZOMBIE_PUMPKIN_HEAD, 
 	NUM_ZOMBIE_TYPES,
 	ZOMBIE_CACHED_POLEVAULTER_WITH_POLE,
 	NUM_CACHED_ZOMBIE_TYPES
+	
 };
 
 // Enums are not supposed to have invalid values, a typedef is much more appropriate
