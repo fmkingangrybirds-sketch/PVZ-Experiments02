@@ -291,7 +291,7 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 
     	case ZombieType::ZOMBIE_MOWER:
 	{
-		mBodyHealth = 700;
+		mBodyHealth = 500;
 		LoadPlainZombieReanim();
 		mZombieRect = Rect(0, 0, 95, 115);
 		mZombieAttackRect = Rect(0, 0, 85, 115);
@@ -3820,38 +3820,13 @@ void Zombie::DropHead(unsigned int theDamageFlags)
 		UpdateAnimSpeed();
 	}
 
-	mHasHead = false;
+		mHasHead = false;
 	SetupReanimForLostHead();
-	if (mZombieType == ZombieType::ZOMBIE_JACK_IN_THE_BOX && !TestBit(theDamageFlags, DamageFlags::DAMAGE_DOESNT_LEAVE_BODY))
-	{
-		mApp->PlayFoley(FoleyType::FOLEY_EXPLOSION);
-
-		int aPosX = mX + mWidth / 2;
-		int aPosY = mY + mHeight / 2;
-		if (mMindControlled)
-		{
-			mBoard->KillAllZombiesInRadius(mRow, aPosX, aPosY, JACK_IN_THE_BOX_ZOMBIE_RADIUS, 1, true, 127);
-		}
-		else
-		{
-			mBoard->KillAllZombiesInRadius(mRow, aPosX, aPosY, JACK_IN_THE_BOX_ZOMBIE_RADIUS, 1, true, 255);
-			mBoard->KillAllPlantsInRadius(aPosX, aPosY, JACK_IN_THE_BOX_PLANT_RADIUS);
-		}
-
-		mApp->AddPvzpParticle(aPosX, aPosY, Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_TOP, 0, 0), ParticleEffect::PARTICLE_JACKEXPLODE);
-		mBoard->ShakeBoard(4, -6);
-		DieNoLoot();
-
-		if (mApp->IsScaryPotterLevel())
-		{
-			mBoard->mChallenge->ScaryPotterJackExplode(aPosX, aPosY);
-		}
-		return;
-	}
 	if (TestBit(theDamageFlags, DamageFlags::DAMAGE_DOESNT_LEAVE_BODY))
 	{
 		return;
 	}
+
 		if (mZombieType == ZombieType::ZOMBIE_MOWER && mSpecialHeadReanimID != ReanimationID::REANIMATIONID_NULL)
 	{
 		mApp->RemoveReanimation(mSpecialHeadReanimID);
