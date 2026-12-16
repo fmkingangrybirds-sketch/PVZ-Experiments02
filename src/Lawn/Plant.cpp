@@ -2836,14 +2836,9 @@ void Plant::UpdateReanim()
 	{
 		aOffsetY += PvzpAnimateCurveFloat(400, 0, mStateCountdown, 0.0f, 30.0f, PvzpCurves::CURVE_LINEAR);
 	}
-		if (mWakeUpCounter > 0)
+	if (mWakeUpCounter > 0)
 	{
-		float aScaleFactor = PvzpAnimateCurveFloat(70, 0, mWakeUpCounter, 1.0f, 0.8f, PvzpCurves::CURVE_EASE_SIN_WAVE);
-		aScaleY *= aScaleFactor;
-		aOffsetY += 80.0f - 80.0f * aScaleFactor;
-	}
-
-	float aSavedAnimRate = aBodyReanim->mAnimRate;
+			float aSavedAnimRate = aBodyReanim->mAnimRate;
 	if (mButteredCounter > 0)
 	{
 		aBodyReanim->mAnimRate = 0.0f;
@@ -4409,8 +4404,8 @@ void Plant::DoSpecial()
 				Rect aZombieRect = aZombie->GetZombieRect();
 				if (GetCircleRectOverlap(aPosX, aPosY, 115, aZombieRect))
 				{
-					// Наносим 900 урона (на 50% меньше стандартных 1800)
-					aZombie->TakeDamage(900, 18U);
+				
+					aZombie->TakeDamage(1300, 18U);
 
 					if (!aZombie->mDead && !aZombie->IsDeadOrDying())
 					{

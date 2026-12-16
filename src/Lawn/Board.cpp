@@ -665,10 +665,10 @@ void Board::PickZombieWaves()
 		}
 		else if (mApp->IsAdventureMode() && mApp->HasFinishedAdventure() && mLevel != 5)
 		{
-			aZombiePoints = aWave * 2 / 5 + 1;
+			aZombiePoints = aWave * 2 / 4 + 1;
 			if (mLevel >= 2 && mLevel <= 10)
 			{
-				aZombiePoints += 5 + aWave * 2;
+				aZombiePoints += 3 + aWave * 2;
 			}
 		}
 		else
@@ -676,7 +676,7 @@ void Board::PickZombieWaves()
 			aZombiePoints = aWave / 3 + 1;
 			if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 10)
 			{
-				aZombiePoints += 5 + aWave * 2;
+				aZombiePoints += 3 + aWave * 2;
 			}
 		}
 
