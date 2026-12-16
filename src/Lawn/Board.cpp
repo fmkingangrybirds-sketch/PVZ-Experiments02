@@ -1250,15 +1250,16 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;  
 		mZombieAllowed[ZombieType::ZOMBIE_ZAMBONI] = true;      
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_PUMPKIN_HEAD] = true;
 		return;
 	}
 		else if (theForLevel == 6)
 	{
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
-		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_CATAPULT] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_MOWER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_KERNELPULT_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_LADDER] = true;
 		return;
@@ -1270,7 +1271,6 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
@@ -1282,7 +1282,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_PUMPKIN_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_WALLNUT_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_CATAPULT] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_POGO] = true;
@@ -1292,11 +1292,11 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 	else if (theForLevel == 9)
 	{
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
-		mZombieAllowed[ZombieType::ZOMBIE_ZAMBONI] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_LADDER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_KERNELPULT_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_POGO] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_YETI] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_BUNGEE] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DANCER] = true;
@@ -1310,14 +1310,14 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_ZAMBONI] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_LADDER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_DANCER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_KERNELPULT_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_CATAPULT] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_PUMPKIN_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_BUNGEE] = true;
 		return;
 	}

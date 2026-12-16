@@ -369,7 +369,7 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 
 	case ZombieType::ZOMBIE_BUNGEE:
 	{
-		mBodyHealth = 6000;
+		mBodyHealth = 2200;
 		mAnimFrames = 4;
 		mAltitude = BUNGEE_ZOMBIE_HEIGHT + RandRangeInt(0, 150);
 		mVelX = 0.0f;
