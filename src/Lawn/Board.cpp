@@ -56,6 +56,8 @@
 #include "Widget/ChallengeScreen.h"
 #include "../PvzpLib/PvzpDebug.h"
 #include "../PvzpLib/PvzpFoley.h"
+#include "../PvzpLib/PvzpLog.h"
+#include "Common.h"
 #include "Widget/SeedChooserScreen.h"
 #include "../PvzpLib/Attachment.h"
 #include "../PvzpLib/Reanimator.h"
