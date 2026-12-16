@@ -338,24 +338,12 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		mZombieAttackRect = Rect(20, 0, 50, 115);
 		break;
 
-		case ZombieType::ZOMBIE_LADDER:
+			case ZombieType::ZOMBIE_LADDER:
 	{
-		mBodyHealth = 370;
-		mShieldHealth = 500;
+		mBodyHealth = 500;
+		mShieldHealth = 700;
 		mShieldType = ShieldType::SHIELDTYPE_LADDER;
-		mHelmType = HelmType::HELMTYPE_PAIL;
-		mHelmHealth = 400;
 		mZombieAttackRect = Rect(10, 0, 50, 115);
-
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		ReanimatorTrackInstance* aHeadTrack = aBodyReanim->GetTrackInstanceByName("anim_head1");
-		Reanimation* aBucketReanim = mApp->AddReanimation(0.0f, 0.0f, 0, ReanimationType::REANIM_ZOMBIE);
-		aBucketReanim->SetFramesForLayer("anim_bucket");
-		aBucketReanim->mLoopType = ReanimLoopType::REANIM_LOOP;
-		mZombatarHeadReanimID = mApp->ReanimationGetID(aBucketReanim);
-		AttachEffect* aAttachEffect = AttachReanim(aHeadTrack->mAttachmentID, aBucketReanim, 0.0f, 0.0f);
-		aBodyReanim->mFrameBasePose = 0;
-		PvzpScaleRotateTransformMatrix(aAttachEffect->mOffset, -5.0f, -15.0f, 0.0f, 1.0f, 1.0f);
 
 		if (IsOnBoard())
 		{
@@ -364,6 +352,8 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		}
 		AttachShield();
 		break;
+	
+
 	}
 
 
@@ -8026,21 +8016,14 @@ void Zombie::DropHelm(unsigned int theDamageFlags)
 		ReanimShowPrefix("anim_hair", RENDER_GROUP_NORMAL);
 		aEffect = ParticleEffect::PARTICLE_ZOMBIE_TRAFFIC_CONE;
 	}
-			else if (mHelmType == HelmType::HELMTYPE_PAIL)
+				else if (mHelmType == HelmType::HELMTYPE_PAIL)
 	{
-		if (mZombieType == ZombieType::ZOMBIE_LADDER)
-		{
-			GetTrackPosition("anim_head1", aPosX, aPosY);
-			mApp->RemoveReanimation(mZombatarHeadReanimID);
-			mZombatarHeadReanimID = ReanimationID::REANIMATIONID_NULL;
-		}
-		else
-		{
-			GetTrackPosition("anim_bucket", aPosX, aPosY);
-			ReanimShowPrefix("anim_bucket", RENDER_GROUP_HIDDEN);
-			ReanimShowPrefix("anim_hair", RENDER_GROUP_NORMAL);
-		}
+		GetTrackPosition("anim_bucket", aPosX, aPosY);
+		ReanimShowPrefix("anim_bucket", RENDER_GROUP_HIDDEN);
+		ReanimShowPrefix("anim_hair", RENDER_GROUP_NORMAL);
 		aEffect = ParticleEffect::PARTICLE_ZOMBIE_PAIL;
+	}
+
 	}
 	else if (mHelmType == HelmType::HELMTYPE_FOOTBALL)
 
@@ -8114,30 +8097,19 @@ int Zombie::TakeHelmDamage(int theDamage, unsigned int theDamageFlags)
 			if (aHeadReanim) aHeadReanim->SetImageOverride("Pumpkin_front", IMAGE_REANIM_PUMPKIN_DAMAGE3);
 		}
 
-				else if (mHelmType == HelmType::HELMTYPE_PAIL && aDamageIndexAfterDamage == 1)
+						else if (mHelmType == HelmType::HELMTYPE_PAIL && aDamageIndexAfterDamage == 1 && aBodyReanim)
 		{
-			if (mZombieType == ZombieType::ZOMBIE_LADDER)
-			{
-				Reanimation* aBucketReanim = mApp->ReanimationTryToGet(mZombatarHeadReanimID);
-				if (aBucketReanim) aBucketReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET2);
-			}
-			else if (aBodyReanim)
-			{
-				aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET2);
-			}
+			aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET2);
 		}
 		else if (mHelmType == HelmType::HELMTYPE_PAIL && aDamageIndexAfterDamage == 2)
 		{
-			if (mZombieType == ZombieType::ZOMBIE_LADDER)
-			{
-				Reanimation* aBucketReanim = mApp->ReanimationTryToGet(mZombatarHeadReanimID);
-				if (aBucketReanim) aBucketReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET3);
+			PVZP_ASSERT(aBodyReanim);
+			aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET3);
+		
+
 			}
-			else
-			{
-				PVZP_ASSERT(aBodyReanim);
-				aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET3);
-			}
+				
+
 		}
 		else if (mHelmType == HelmType::HELMTYPE_DIGGER && aDamageIndexAfterDamage == 1)
  {

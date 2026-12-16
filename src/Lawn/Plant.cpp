@@ -4407,7 +4407,7 @@ void Plant::DoSpecial()
 				if (GetCircleRectOverlap(aPosX, aPosY, 115, aZombieRect))
 				{
 				
-					aZombie->TakeDamage(1300, 18U);
+					aZombie->TakeDamage(1100, 18U);
 
 					if (!aZombie->mDead && !aZombie->IsDeadOrDying())
 					{
