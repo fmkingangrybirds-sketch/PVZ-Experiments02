@@ -57,7 +57,7 @@
 #include "../PvzpLib/PvzpDebug.h"
 #include "../PvzpLib/PvzpFoley.h"
 #include "../PvzpLib/PvzpLog.h"
-#include "Common.h"
+#include "../FileSystem.h"
 #include "Widget/SeedChooserScreen.h"
 #include "../PvzpLib/Attachment.h"
 #include "../PvzpLib/Reanimator.h"
@@ -343,7 +343,7 @@ void Board::TryToSaveGame()
 			return;
 		}
 
-		MkDir(GetAppDataPath("userdata"));
+		Sexy::MkDir(Sexy::GetAppDataPath("userdata"));
 		mApp->mMusic->GameMusicPause(true);
 		LawnSaveGame(this, aFileName);
 		mApp->ClearUpdateBacklog();
