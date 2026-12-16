@@ -668,7 +668,7 @@ void Board::PickZombieWaves()
 			aZombiePoints = aWave * 2 / 5 + 1;
 			if (mLevel >= 2 && mLevel <= 10)
 			{
-				aZombiePoints += 12 + aWave * 2;
+				aZombiePoints += 5 + aWave * 2;
 			}
 		}
 		else
@@ -676,7 +676,7 @@ void Board::PickZombieWaves()
 			aZombiePoints = aWave / 3 + 1;
 			if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 10)
 			{
-				aZombiePoints += 17 + aWave * 2;
+				aZombiePoints += 5 + aWave * 2;
 			}
 		}
 
@@ -1207,7 +1207,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_DUCKY_TUBE] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		
