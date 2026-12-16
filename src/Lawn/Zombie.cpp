@@ -7000,7 +7000,7 @@ void Zombie::ApplyAnimRate(float theAnimRate)
 		float aRate = IsMovingAtChilledSpeed() ? theAnimRate * 0.5f : theAnimRate;
 		if (mZombieType == ZombieType::ZOMBIE_PUMPKIN_HEAD)
 		{
-			aRate *= 0.3f;
+			aRate *= 0.7f;
 		}
 		aBodyReanim->mAnimRate = aRate;
 	}
