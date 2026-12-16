@@ -2832,13 +2832,17 @@ void Plant::UpdateReanim()
 		aOffsetX += 12.0f;
 		aOffsetY += 12.0f;
 	}
-	if (mState == PlantState::STATE_GRAVEBUSTER_EATING)
+		if (mState == PlantState::STATE_GRAVEBUSTER_EATING)
 	{
 		aOffsetY += PvzpAnimateCurveFloat(400, 0, mStateCountdown, 0.0f, 30.0f, PvzpCurves::CURVE_LINEAR);
 	}
 	if (mWakeUpCounter > 0)
 	{
-			float aSavedAnimRate = aBodyReanim->mAnimRate;
+		float aShake = PvzpAnimateCurveFloat(100, 0, mWakeUpCounter, 0.0f, 1.0f, PvzpCurves::CURVE_SIN_WAVE);
+		aOffsetX += sin(mWakeUpCounter * 0.5f) * aShake * 2.0f;
+	}
+
+	float aSavedAnimRate = aBodyReanim->mAnimRate;
 	if (mButteredCounter > 0)
 	{
 		aBodyReanim->mAnimRate = 0.0f;
@@ -2850,8 +2854,6 @@ void Plant::UpdateReanim()
 
 	aBodyReanim->Update();
 	aBodyReanim->mAnimRate = aSavedAnimRate;
-
-
 	
 
 	if (mSeedType == SeedType::SEED_LEFTPEATER)
