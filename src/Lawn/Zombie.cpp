@@ -114,7 +114,7 @@ constinit const ZombieDefinition gZombieDefs[NUM_ZOMBIE_TYPES] = {
 	{ .mZombieType = ZOMBIE_SQUASH_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 3, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 3000, .mZombieName = "ZOMBIE" },
 	{ .mZombieType = ZOMBIE_TALLNUT_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 4, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 3400, .mZombieName = "ZOMBIE" },
 	{ .mZombieType = ZOMBIE_REDEYE_GARGANTUAR, .mReanimationType = REANIM_GARGANTUAR, .mZombieValue = 10, .mStartingLevel = 48, .mFirstAllowedWave = 15, .mPickWeight = 2000, .mZombieName = "REDEYED_GARGANTUAR" },
-	{ .mZombieType = ZOMBIE_MOWER, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 6, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 1500, .mZombieName = "ZOMBIE" },
+	{ .mZombieType = ZOMBIE_MOWER, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 6, .mStartingLevel = 99, .mFirstAllowedWave = 2, .mPickWeight = 1000, .mZombieName = "ZOMBIE" },
 	{ .mZombieType = ZOMBIE_SNOWPEA_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 2, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 2000, .mZombieName = "ZOMBIE" },
 { .mZombieType = ZOMBIE_KERNELPULT_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 3, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 2000, .mZombieName = "ZOMBIE" },
 { .mZombieType = ZOMBIE_PUMPKIN_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 5, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 2500, .mZombieName = "ZOMBIE" },
@@ -291,7 +291,7 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 
     	case ZombieType::ZOMBIE_MOWER:
 	{
-		mBodyHealth = 1000;
+		mBodyHealth = 700;
 		LoadPlainZombieReanim();
 		mZombieRect = Rect(0, 0, 95, 115);
 		mZombieAttackRect = Rect(0, 0, 85, 115);
