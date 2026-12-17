@@ -8022,7 +8022,7 @@ void Zombie::DropHelm(unsigned int theDamageFlags)
 		ReanimShowPrefix("anim_bucket", RENDER_GROUP_HIDDEN);
 		ReanimShowPrefix("anim_hair", RENDER_GROUP_NORMAL);
 		aEffect = ParticleEffect::PARTICLE_ZOMBIE_PAIL;
-	}
+	
 
 	}
 	else if (mHelmType == HelmType::HELMTYPE_FOOTBALL)
@@ -8107,7 +8107,8 @@ int Zombie::TakeHelmDamage(int theDamage, unsigned int theDamageFlags)
 			aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET3);
 		
 
-			}
+			
+			
 				
 
 		}
