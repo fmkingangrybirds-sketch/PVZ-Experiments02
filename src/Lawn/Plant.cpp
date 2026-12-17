@@ -1770,15 +1770,6 @@ void Plant::UpdateChomper()
 			mApp->PlayFoley(FoleyType::FOLEY_BIGCHOMP);
 
 			Zombie* aZombie = FindTargetZombie(mRow, PlantWeapon::WEAPON_PRIMARY);
-			bool doBite = false;
-			if (aZombie)
-			{
-				if (aZombie->mZombieType == ZombieType::ZOMBIE_GARGANTUAR || aZombie->mZombieType == ZombieType::ZOMBIE_REDEYE_GARGANTUAR ||
-					aZombie->mZombieType == ZombieType::ZOMBIE_BOSS)
-				{
-					doBite = true;
-				}
-			}
 			bool doMiss = false;
 			if (aZombie == nullptr)
 			{
@@ -1793,21 +1784,13 @@ void Plant::UpdateChomper()
 				}
 			}
 
-			if (doBite)
+			if (!doMiss)
 			{
 				mApp->PlayFoley(FoleyType::FOLEY_SPLAT);
-				aZombie->TakeDamage(40, 0U);
-				mState = PlantState::STATE_CHOMPER_BITING_MISSED;
+				aZombie->TakeDamage(100, 0U);
 			}
-			else if (doMiss)
-			{
-				mState = PlantState::STATE_CHOMPER_BITING_MISSED;
-			}
-			else
-			{
-				aZombie->DieWithLoot();
-				mState = PlantState::STATE_CHOMPER_BITING_GOT_ONE;
-			}
+
+			mState = PlantState::STATE_CHOMPER_BITING_MISSED;
 		}
 	}
 	else if (mState == PlantState::STATE_CHOMPER_BITING_GOT_ONE)
