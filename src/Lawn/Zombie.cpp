@@ -1744,6 +1744,29 @@ void Zombie::ZombieCatapultFire(Plant* thePlant)
 	aProjectile->mVelZ = aRangeY / 120.0f - 7.0f;
 	aProjectile->mAccZ = 0.115f;
 }
+Plant* Zombie::FindCatapultTarget()
+{
+	if (mMindControlled)
+		return nullptr;
+
+	Plant* aTarget = nullptr;
+
+	for (Plant* aPlant : mBoard->mPlants)
+	{
+		if (aPlant->mDead)
+			continue;
+		if (aPlant->mRow == mRow && mX >= aPlant->mX + 100 && !aPlant->NotOnGround() && !aPlant->IsSpiky())
+		{
+			if (aTarget == nullptr || aPlant->mPlantCol < aTarget->mPlantCol)
+			{
+				aTarget = mBoard->GetTopPlantAt(aPlant->mPlantCol, aPlant->mRow, PlantPriority::TOPPLANT_CATAPULT_ORDER);
+			}
+		}
+	}
+
+	return aTarget;
+}
+
 
 void Zombie::UpdateZombieCatapult()
 {
