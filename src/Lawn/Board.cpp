@@ -686,6 +686,12 @@ void Board::PickZombieWaves()
 			}
 		}
 
+		// Уменьшаем бюджет волн для уровней 1-2 – 1-4 (mLevel от 2 до 4) на 40%
+		if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 4)
+		{
+			aZombiePoints = std::max(1, static_cast<int>(aZombiePoints * 0.6f));
+		}
+
 		if (aIsFlagWave)
 		{
 			int aPlainZombiesNum = std::min(aZombiePoints, 8);
@@ -807,6 +813,7 @@ void Board::PickZombieWaves()
 		}
 	}
 }
+  
 
 int Board::GetLevelRandSeed()
 {
