@@ -597,6 +597,12 @@ void Board::PickZombieWaves()
 				mNumWaves = mNumWaves < 10 ? 20 : mNumWaves + 10;
 			if (mLevel == 1)
 				mNumWaves = 5;
+
+			// Удваиваем количество волн для уровней с 1-2 (mLevel == 2) по 2-1 (mLevel == 11)
+			if (mLevel >= 2 && mLevel <= 11)
+			{
+				mNumWaves = std::min(mNumWaves * 2, MAX_ZOMBIE_WAVES);
+			}
 		}
 	}
 	else
@@ -1205,9 +1211,9 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 	{
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
 		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_PEA_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_BACKUP_DANCER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_PAIL] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		
@@ -1222,7 +1228,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_PAIL] = true; 
 		mZombieAllowed[ZombieType::ZOMBIE_KERNELPULT_HEAD] = true; 
-		mZombieAllowed[ZombieType::ZOMBIE_POGO] = true; 
+		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true; 
 		
 		return;
 	}
