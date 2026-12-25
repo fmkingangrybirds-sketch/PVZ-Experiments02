@@ -118,6 +118,7 @@ constinit const ZombieDefinition gZombieDefs[NUM_ZOMBIE_TYPES] = {
 
 static ZombieType gBossZombieList[] = {
 	ZombieType::ZOMBIE_TRAFFIC_CONE,
+	ZombieType::ZOMBIE_POLEVAULTER,
 	ZombieType::ZOMBIE_PAIL,
 	ZombieType::ZOMBIE_FOOTBALL,
 	ZombieType::ZOMBIE_JACK_IN_THE_BOX,
