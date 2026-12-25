@@ -598,13 +598,12 @@ void Board::PickZombieWaves()
 			if (mLevel == 1)
 				mNumWaves = 5;
 
-			// Удваиваем количество волн для уровней с 1-2 (mLevel == 2) по 2-1 (mLevel == 11)
+						// Сокращаем количество волн для уровней с 1-2 (mLevel == 2) по 2-1 (mLevel == 11) на 40%
 			if (mLevel >= 2 && mLevel <= 11)
 			{
-				mNumWaves = std::min(mNumWaves * 2, MAX_ZOMBIE_WAVES);
+				mNumWaves = std::clamp(static_cast<int>(mNumWaves * 0.9f), 1, MAX_ZOMBIE_WAVES);
 			}
-		}
-	}
+
 	else
 	{
 		GameMode aGameMode = mApp->mGameMode;
