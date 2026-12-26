@@ -1113,9 +1113,10 @@ void Board::PickBackground()
 		}
 	}
 
-	MTRand aLevelRNG(GetLevelRandSeed());
+			MTRand aLevelRNG(GetLevelRandSeed());
 	if (StageHasGraveStones())
 	{
+		// Обработка различных игровых режимов и типов ночи с расстановкой надгробий
 		if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_GRAVE_DANGER)
 		{
 			AddGraveStones(6, RandRangeInt(1, 2), aLevelRNG);
@@ -1128,6 +1129,7 @@ void Board::PickBackground()
 		}
 		else if (mBackground == BackgroundType::BACKGROUND_2_NIGHT)
 		{
+			// Логика расстановки надгробий для ночного уровня в зависимости от режима и номера уровня
 			if (mApp->IsSurvivalNormal(mApp->mGameMode))
 			{
 				AddGraveStones(5, 1, aLevelRNG);
@@ -1143,7 +1145,7 @@ void Board::PickBackground()
 				AddGraveStones(7, 2, aLevelRNG);
 				AddGraveStones(8, 3, aLevelRNG);
 			}
-			else if (mLevel == 11 || mLevel == 12 || mLevel == 13)
+			else if (mLevel >= 11 && mLevel <= 13)
 			{
 				AddGraveStones(6, 1, aLevelRNG);
 				AddGraveStones(7, 1, aLevelRNG);
@@ -1156,7 +1158,7 @@ void Board::PickBackground()
 				AddGraveStones(7, 2, aLevelRNG);
 				AddGraveStones(8, 3, aLevelRNG);
 			}
-			else if (mLevel == 17 || mLevel == 18 || mLevel == 19)
+			else if (mLevel >= 17 && mLevel <= 19)
 			{
 				AddGraveStones(4, 1, aLevelRNG);
 				AddGraveStones(5, 2, aLevelRNG);
@@ -1178,9 +1180,16 @@ void Board::PickBackground()
 				PVZP_ASSERT(false);
 			}
 		}
+		else if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 49 && !StageHasRoof())
+		{
+			AddGraveStones(6, 1, aLevelRNG);
+			AddGraveStones(7, 1, aLevelRNG);
+			AddGraveStones(8, 2, aLevelRNG);
+		}
 	}
 	PickSpecialGraveStone();
 }
+
 
 void Board::InitZombieWavesForLevel(int theForLevel)
 {
@@ -2618,27 +2627,20 @@ ZombieType Board::PickGraveRisingZombieType()
 	{
 		ZombieType aZombieType = static_cast<ZombieType>(i);
 
-		
-		if (aZombieType == ZombieType::ZOMBIE_GARGANTUAR ||
-			aZombieType == ZombieType::ZOMBIE_REDEYE_GARGANTUAR ||
-			aZombieType == ZombieType::ZOMBIE_BOSS ||
+		if (aZombieType == ZombieType::ZOMBIE_BOSS ||
 			aZombieType == ZombieType::ZOMBIE_BUNGEE ||
 			aZombieType == ZombieType::ZOMBIE_BOBSLED ||
-			aZombieType == ZombieType::ZOMBIE_MOWER ||
+			aZombieType == ZombieType::ZOMBIE_DUCKY_TUBE ||
+			aZombieType == ZombieType::ZOMBIE_SNORKEL ||
+			aZombieType == ZombieType::ZOMBIE_DOLPHIN_RIDER ||
 			aZombieType == ZombieType::ZOMBIE_CACHED_POLEVAULTER_WITH_POLE ||
 			aZombieType == ZombieType::ZOMBIE_INVALID)
 		{
 			continue;
 		}
 
-		// На уровнях с могилами (ночь, суша) исключаем чисто водных зомби
-		if (StageHasGraveStones() && IsZombieTypePoolOnly(aZombieType))
-		{
-			continue;
-		}
-
 		aZombieWeightArray[aCount].mItem = aZombieType;
-		aZombieWeightArray[aCount].mWeight = 100; // Равный шанс для всех разрешённых зомби
+		aZombieWeightArray[aCount].mWeight = 100;
 		aCount++;
 	}
 
@@ -2648,9 +2650,7 @@ ZombieType Board::PickGraveRisingZombieType()
 	}
 
 	ZombieType aPickedType = static_cast<ZombieType>(PvzpPickFromWeightedArray(aZombieWeightArray, aCount));
-
 	Zombie::PreloadZombieResources(aPickedType);
-
 	return aPickedType;
 }
 
@@ -5138,14 +5138,15 @@ void Board::SpawnZombiesFromGraves()
 	if (StageHasRoof())
 	{
 		SpawnZombiesFromSky();
-	}
-	else if (StageHasPool())
-	{
-		SpawnZombiesFromPool();
 		return;
 	}
 
-//	int aZombiePoints = GetGraveStonesCount();
+	// Ограничение для Приключения: только уровни с 1-2 (2) по 5-9 (49)
+	if (mApp->IsAdventureMode() && (mLevel < 2 || mLevel > 49))
+	{
+		return;
+	}
+
 	for (GridItem* aGridItem : mGridItems)
 	{
 		if (aGridItem->mDead)
@@ -5159,21 +5160,20 @@ void Board::SpawnZombiesFromGraves()
 			continue;
 		}
 
+		// Спавн ТОЛЬКО на обычной травяной лужайке (исключаем воду и невскопанную землю)
+		if (mPlantRow[aGridItem->mGridY] != PlantRowType::PLANTROW_NORMAL)
+		{
+			continue;
+		}
+
 		ZombieType aZombieType = PickGraveRisingZombieType();
-		Zombie* aZombie = AddZombie(aZombieType, mCurrentWave);
+		Zombie* aZombie = AddZombieInRow(aZombieType, aGridItem->mGridY, mCurrentWave);
 		if (aZombie == nullptr)
 		{
 			return;
 		}
 
 		aZombie->RiseFromGrave(aGridItem->mGridX, aGridItem->mGridY);
-		/*
-		aZombiePoints -= GetZombieDefinition(aZombieType).mZombieValue;
-		if (aZombieType < 1)
-		{
-			aZombiePoints = 1;
-		}
-		*/
 	}
 }
 
@@ -8995,8 +8995,14 @@ bool Board::StageHasGraveStones()
 		mApp->IsScaryPotterLevel())
 		return false;
 
+	if (mApp->IsAdventureMode())
+	{
+		return mLevel >= 2 && mLevel <= 49 && !StageHasRoof();
+	}
+
 	return mBackground == BackgroundType::BACKGROUND_2_NIGHT;
 }
+
 
 bool Board::StageHasRoof()
 {
