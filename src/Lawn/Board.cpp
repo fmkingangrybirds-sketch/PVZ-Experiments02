@@ -1239,7 +1239,6 @@ void Board::InitZombieWavesForLevel(int theForLevel)
  	else if (theForLevel == 2)
 	{
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
-		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_PEA_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_PAIL] = true;
