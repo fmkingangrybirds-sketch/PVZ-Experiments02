@@ -4372,7 +4372,7 @@ void Plant::DoSpecial()
 		}
 		break;
 	}
-			case SeedType::SEED_CHERRYBOMB:
+	case SeedType::SEED_CHERRYBOMB:
 	{
 		mApp->PlayFoley(FoleyType::FOLEY_CHERRYBOMB);
 		mApp->PlayFoley(FoleyType::FOLEY_JUICY);
@@ -4389,7 +4389,6 @@ void Plant::DoSpecial()
 				Rect aZombieRect = aZombie->GetZombieRect();
 				if (GetCircleRectOverlap(aPosX, aPosY, 115, aZombieRect))
 				{
-				
 					aZombie->TakeDamage(1100, 18U);
 
 					if (!aZombie->mDead && !aZombie->IsDeadOrDying())
@@ -4427,31 +4426,67 @@ void Plant::DoSpecial()
 		Die();
 		break;
 	}
-
 	case SeedType::SEED_DOOMSHROOM:
 	{
-		mApp->PlaySample(SOUND_DOOMSHROOM);
-
-		mBoard->KillAllZombiesInRadius(mRow, aPosX, aPosY, 250, 3, true, aDamageRangeFlags);
-		KillAllPlantsNearDoom();
-
+		mApp->PlayFoley(FoleyType::FOLEY_DOOMSHROOM);
+		mBoard->ShakeBoard(5, -10);
 		mApp->AddPvzpParticle(aPosX, aPosY, static_cast<int>(RenderLayer::RENDER_LAYER_TOP), ParticleEffect::PARTICLE_DOOM);
-		mBoard->AddACrater(mPlantCol, mRow)->mGridItemCounter = 18000;
-		mBoard->ShakeBoard(3, -4);
 
+		for (Zombie* aZombie : mBoard->mZombies)
+		{
+			if (aZombie->mDead)
+				continue;
+			if (aZombie->EffectedByDamage(aDamageRangeFlags))
+			{
+				Rect aZombieRect = aZombie->GetZombieRect();
+				int aRowDist = (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS) ? 0 : (aZombie->mRow - mRow);
+				if (aRowDist <= 2 && aRowDist >= -2 && GetCircleRectOverlap(aPosX, aPosY, 250, aZombieRect))
+				{
+					aZombie->TakeDamage(1100, 18U);
+				}
+			}
+		}
+
+		KillAllPlantsNearDoom();
+		GridItem* aCrater = mBoard->AddACrater(mPlantCol, mRow);
+		aCrater->mGridItemCounter = 18000;
 		Die();
 		break;
 	}
 	case SeedType::SEED_JALAPENO:
 	{
-		mApp->PlayFoley(FoleyType::FOLEY_JALAPENO_IGNITE);
-		mApp->PlayFoley(FoleyType::FOLEY_JUICY);
-
+		mApp->PlayFoley(FoleyType::FOLEY_JALAPENO);
 		mBoard->DoFwoosh(mRow);
-		mBoard->ShakeBoard(3, -4);
+		mBoard->ShakeBoard(4, -8);
+		mBoard->mIceTimer[mRow] = 0;
+		mBoard->mIceMinX[mRow] = BOARD_ICE_START;
 
-		BurnRow(mRow);
-		mBoard->mIceTimer[mRow] = 20;
+		for (Zombie* aZombie : mBoard->mZombies)
+		{
+			if (aZombie->mDead)
+				continue;
+			if ((aZombie->mZombieType == ZombieType::ZOMBIE_BOSS || aZombie->mRow == mRow) && aZombie->EffectedByDamage(aDamageRangeFlags))
+			{
+				aZombie->RemoveColdEffects();
+				aZombie->TakeDamage(1100, 18U);
+			}
+		}
+
+		for (GridItem* aGridItem : mBoard->mGridItems)
+		{
+			if (aGridItem->mDead)
+				continue;
+			if (aGridItem->mGridY == mRow && aGridItem->mGridItemType == GridItemType::GRIDITEM_LADDER)
+			{
+				aGridItem->GridItemDie();
+			}
+		}
+
+		Zombie* aBossZombie = mBoard->GetBossZombie();
+		if (aBossZombie && aBossZombie->mFireballRow == mRow)
+		{
+			aBossZombie->BossDestroyIceballInRow();
+		}
 
 		Die();
 		break;
@@ -4465,7 +4500,6 @@ void Plant::DoSpecial()
 
 			PlayBodyReanim("anim_block", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 0, 22.0f);
 		}
-
 		break;
 	}
 	case SeedType::SEED_ICESHROOM:
@@ -4479,16 +4513,20 @@ void Plant::DoSpecial()
 	}
 	case SeedType::SEED_POTATOMINE:
 	{
-		aPosX = mX + mWidth / 2 - 20;
-		aPosY = mY + mHeight / 2;
+		mApp->PlayFoley(FoleyType::FOLEY_POTATOMINE);
+		mBoard->ShakeBoard(3, -6);
+		mApp->AddPvzpParticle(mX + 40, mY + 40, static_cast<int>(RenderLayer::RENDER_LAYER_TOP), ParticleEffect::PARTICLE_POTATO_MINE);
 
-		mApp->PlaySample(SOUND_POTATO_MINE);
-		if (mBoard->KillAllZombiesInRadius(mRow, aPosX, aPosY, 60, 0, false, aDamageRangeFlags) >= 1)
-			ReportAchievement::GiveAchievement(mApp, Spudow, true);
-
-		int aRenderPosition = Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_PARTICLE, mRow, 0);
-		mApp->AddPvzpParticle(aPosX + 20.0f, aPosY, aRenderPosition, ParticleEffect::PARTICLE_POTATO_MINE);
-		mBoard->ShakeBoard(3, -4);
+		Rect aAttackRect = GetPlantAttackRect(PlantWeapon::WEAPON_PRIMARY);
+		for (Zombie* aZombie : mBoard->mZombies)
+		{
+			if (aZombie->mDead || aZombie->mRow != mRow)
+				continue;
+			if (aZombie->EffectedByDamage(aDamageRangeFlags) && GetRectOverlap(aAttackRect, aZombie->GetZombieRect()) > 0)
+			{
+				aZombie->TakeDamage(1100, 18U);
+			}
+		}
 
 		Die();
 		break;
@@ -4504,7 +4542,6 @@ void Plant::DoSpecial()
 		mState = PlantState::STATE_DOINGSPECIAL;
 		PlayBodyReanim("anim_crumble", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 22.0f);
 		mApp->PlayFoley(FoleyType::FOLEY_COFFEE);
-
 		break;
 	}
 	default:

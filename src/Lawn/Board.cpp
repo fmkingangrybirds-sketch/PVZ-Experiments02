@@ -537,6 +537,11 @@ void Board::AddGraveStones(int theGridX, int theCount, MTRand& theLevelRNG)
 
 int Board::GetNumWavesPerFlag()
 {
+	if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 10)
+	{
+		return std::min(10, std::max(1, mNumWaves / 2));
+	}
+
 	return (mApp->IsFirstTimeAdventureMode() && mNumWaves < 10) ? mNumWaves : 10;
 }
 
@@ -545,7 +550,6 @@ bool Board::IsFlagWave(int theWaveNumber)
 	int aWavesPerFlag = GetNumWavesPerFlag();
 	return theWaveNumber % aWavesPerFlag == aWavesPerFlag - 1;
 }
-
 
 void ZombiePickerInitForWave(ZombiePicker* theZombiePicker)
 {
@@ -583,7 +587,6 @@ void Board::PutInMissingZombies(int theWaveNumber, ZombiePicker* theZombiePicker
 		}
 	}
 }
-
 void Board::PickZombieWaves()
 {
 	if (mApp->IsAdventureMode())
@@ -598,13 +601,26 @@ void Board::PickZombieWaves()
 			if (mLevel == 1)
 				mNumWaves = 5;
 
-						// Сокращаем количество волн для уровней с 1-2 (mLevel == 2) по 2-1 (mLevel == 11) на 40%
-			if (mLevel >= 2 && mLevel <= 11)
+			// Удваиваем количество волн на уровнях с 1-2 (mLevel == 2) по 5-9 (mLevel == 49)
+			if (mLevel >= 2 && mLevel <= 49)
 			{
-				mNumWaves = std::clamp(static_cast<int>(mNumWaves * 0.9f), 1, MAX_ZOMBIE_WAVES);
+				mNumWaves *= 2;
 			}
-}
-}
+		}
+
+		// Гарантируем, что количество волн на уровнях 1-2 - 5-9 чётное и не превышает лимит массива
+		if (mLevel >= 2 && mLevel <= 49)
+		{
+			int aMaxEvenWaves = (MAX_ZOMBIE_WAVES % 2 == 0) ? MAX_ZOMBIE_WAVES : (MAX_ZOMBIE_WAVES - 1);
+			mNumWaves = std::clamp(mNumWaves, 2, aMaxEvenWaves);
+			if (mNumWaves % 2 != 0)
+			{
+				mNumWaves++;
+			}
+		}
+	}
+	
+	
 	else
 	{
 		GameMode aGameMode = mApp->mGameMode;
@@ -2626,6 +2642,8 @@ ZombieType Board::PickGraveRisingZombieType()
 
 		if (aZombieType == ZombieType::ZOMBIE_BOSS ||
 			aZombieType == ZombieType::ZOMBIE_BUNGEE ||
+			aZombieType == ZombieType::ZOMBIE_FLAG ||
+			aZombieType == ZombieType::ZOMBIE_REDEYE_GARGANTUAR ||
 			aZombieType == ZombieType::ZOMBIE_BOBSLED ||
 			aZombieType == ZombieType::ZOMBIE_DUCKY_TUBE ||
 			aZombieType == ZombieType::ZOMBIE_SNORKEL ||
