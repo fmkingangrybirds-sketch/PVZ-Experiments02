@@ -4513,7 +4513,7 @@ void Plant::DoSpecial()
 	}
 	case SeedType::SEED_POTATOMINE:
 	{
-		mApp->PlayFoley(FoleyType::FOLEY_POTATO_MINE);
+		mApp->PlaySample(Sexy::SOUND_POTATO_MINE);
 		mBoard->ShakeBoard(3, -6);
 		mApp->AddPvzpParticle(mX + 40, mY + 40, static_cast<int>(RenderLayer::RENDER_LAYER_TOP), ParticleEffect::PARTICLE_POTATO_MINE);
 
