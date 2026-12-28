@@ -1205,16 +1205,13 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_PAIL] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DUCKY_TUBE] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_POGO] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_YETI] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_IMP] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_PEA_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_WALLNUT_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true; 
