@@ -4428,7 +4428,7 @@ void Plant::DoSpecial()
 	}
 	case SeedType::SEED_DOOMSHROOM:
 	{
-		mApp->PlayFoley(FoleyType::FOLEY_DOOMSHROOM);
+		mApp->PlaySample(Sexy::SOUND_DOOMSHROOM);
 		mBoard->ShakeBoard(5, -10);
 		mApp->AddPvzpParticle(aPosX, aPosY, static_cast<int>(RenderLayer::RENDER_LAYER_TOP), ParticleEffect::PARTICLE_DOOM);
 
@@ -4455,7 +4455,7 @@ void Plant::DoSpecial()
 	}
 	case SeedType::SEED_JALAPENO:
 	{
-		mApp->PlayFoley(FoleyType::FOLEY_JALAPENO);
+		mApp->PlayFoley(FoleyType::FOLEY_JALAPENO_IGNITE);
 		mBoard->DoFwoosh(mRow);
 		mBoard->ShakeBoard(4, -8);
 		mBoard->mIceTimer[mRow] = 0;
@@ -4513,7 +4513,7 @@ void Plant::DoSpecial()
 	}
 	case SeedType::SEED_POTATOMINE:
 	{
-		mApp->PlayFoley(FoleyType::FOLEY_POTATOMINE);
+		mApp->PlayFoley(FoleyType::FOLEY_POTATO_MINE);
 		mBoard->ShakeBoard(3, -6);
 		mApp->AddPvzpParticle(mX + 40, mY + 40, static_cast<int>(RenderLayer::RENDER_LAYER_TOP), ParticleEffect::PARTICLE_POTATO_MINE);
 
@@ -4548,6 +4548,7 @@ void Plant::DoSpecial()
 		break;
 	}
 }
+
 
 void Plant::ImitaterMorph()
 {
