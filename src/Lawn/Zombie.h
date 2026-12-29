@@ -212,6 +212,8 @@ public:
 	void                 StartZombieSound();
 	void                            StopZombieSound();
 	void                            UpdateZombieJackInTheBox();
+	void                            SpawnJackBoxSurprise();
+	void                            UpdateZombieRepeaterHead();
 	void                            DrawZombieHead(Graphics* g, const ZombieDrawPosition& theDrawPos, int theFrame);
 	void                            UpdateZombiePosition();
 	Rect                            GetZombieRect();
